@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Style Sampler — Apollo Health Ventures</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #1a1a2e; }
+
+  /* NAV */
+  .style-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,10,20,0.95);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; gap: 0;
+    padding: 0 24px;
+    height: 52px;
+    backdrop-filter: blur(10px);
+  }
+  .nav-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-right: 16px; white-space: nowrap; }
+  .nav-btn {
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    background: none;
+    color: rgba(255,255,255,0.45);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    height: 52px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: rgba(255,255,255,0.8); }
+  .nav-btn.active { color: white; border-bottom-color: #6c63ff; }
+  .choose-btn {
+    margin-left: auto;
+    background: #6c63ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .choose-btn:hover { background: #5a52e0; transform: translateY(-1px); }
+
+  .style-panel { display: none; padding-top: 52px; min-height: 100vh; }
+  .style-panel.active { display: block; }
+
+  /* ============================================================
+     STYLE 1: CLEAN LIGHT (Linear / Notion inspired)
+  ============================================================ */
+  #style1 { background: #f5f5f7; }
+
+  .s1-header {
+    background: white;
+    border-bottom: 1px solid #e8e8ec;
+    padding: 20px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .s1-logo-row { display: flex; align-items: center; gap: 12px; }
+  .s1-logo {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #6c63ff, #a78bfa);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: white;
+  }
+  .s1-title h1 { font-size: 16px; font-weight: 700; color: #111; }
+  .s1-title p { font-size: 12px; color: #888; margin-top: 1px; }
+  .s1-badge {
+    background: #f0fdf4; border: 1px solid #bbf7d0;
+    border-radius: 20px; padding: 5px 12px;
+    font-size: 12px; color: #16a34a; font-weight: 500;
+  }
+  .s1-body { padding: 28px 36px; }
+
+  /* Alert */
+  .s1-alert {
+    background: #fff7ed; border: 1px solid #fed7aa;
+    border-left: 4px solid #f97316;
+    border-radius: 10px; padding: 14px 18px;
+    margin-bottom: 24px; display: flex; gap: 12px; align-items: flex-start;
+  }
+  .s1-alert-icon { font-size: 18px; }
+  .s1-alert h3 { font-size: 13px; font-weight: 700; color: #c2410c; margin-bottom: 3px; }
+  .s1-alert p { font-size: 12px; color: #78350f; line-height: 1.5; }
+
+  /* Stats */
+  .s1-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 24px; }
+  .s1-stat {
+    background: white; border-radius: 12px;
+    border: 1px solid #e8e8ec;
+    padding: 18px; text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .s1-stat-num { font-size: 28px; font-weight: 800; color: #111; line-height: 1; }
+  .s1-stat-label { font-size: 11px; color: #888; margin-top: 5px; }
+  .s1-stat-tag { font-size: 10px; color: #6c63ff; background: #f0effe; border-radius: 8px; padding: 2px 8px; display: inline-block; margin-top: 6px; }
+
+  /* Cards */
+  .s1-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  .s1-card {
+    background: white; border-radius: 12px;
+    border: 1px solid #e8e8ec;
+    padding: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+  }
+  .s1-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .s1-card.china { border-left: 3px solid #ef4444; }
+  .s1-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .s1-card-name { font-size: 14px; font-weight: 700; color: #111; }
+  .s1-card-loc { font-size: 11px; color: #888; margin-top: 2px; }
+  .s1-pill {
+    font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 8px;
+  }
+  .s1-pill.ph1 { background: #f0fdf4; color: #16a34a; }
+  .s1-pill.pre { background: #f5f3ff; color: #7c3aed; }
+  .s1-pill.china-p { background: #fef2f2; color: #dc2626; }
+  .s1-card-desc { font-size: 12px; color: #555; line-height: 1.5; margin-bottom: 10px; }
+  .s1-card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .s1-funding { font-size: 13px; font-weight: 700; color: #111; }
+  .s1-funding-sub { font-size: 10px; color: #888; }
+  .s1-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .s1-tag { font-size: 10px; background: #f5f5f7; border: 1px solid #e0e0e6; border-radius: 6px; padding: 2px 7px; color: #666; }
+
+  /* ============================================================
+     STYLE 2: BLOOMBERG TERMINAL
+  ============================================================ */
+  #style2 { background: #0a0a0a; color: #e8c84a; font-family: 'Courier New', monospace; }
+
+  .s2-header {
+    background: #0f0f0f; border-bottom: 1px solid #2a2a2a;
+    padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .s2-header-left { display: flex; flex-direction: column; gap: 2px; }
+  .s2-title-main { font-size: 14px; font-weight: 700; color: #e8c84a; letter-spacing: 0.1em; text-transform: uppercase; }
+  .s2-title-sub { font-size: 11px; color: #888; letter-spacing: 0.05em; }
+  .s2-live { font-size: 11px; color: #4ade80; display: flex; align-items: center; gap: 6px; }
+  .s2-live-dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; animation: blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .s2-body { padding: 20px 28px; }
+
+  .s2-alert {
+    border: 1px solid #e8c84a; padding: 10px 14px; margin-bottom: 20px;
+    background: rgba(232,200,74,0.05);
+  }
+  .s2-alert-title { font-size: 11px; color: #e8c84a; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .s2-alert-text { font-size: 11px; color: #aaa; line-height: 1.5; }
+
+  .s2-stats { display: grid; grid-template-columns: repeat(5,1fr); gap: 1px; background: #2a2a2a; margin-bottom: 20px; }
+  .s2-stat { background: #0f0f0f; padding: 12px 14px; }
+  .s2-stat-num { font-size: 24px; font-weight: 700; color: #e8c84a; line-height: 1; }
+  .s2-stat-label { font-size: 10px; color: #666; margin-top: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .s2-stat-delta { font-size: 10px; color: #4ade80; margin-top: 3px; }
+
+  .s2-table-header {
+    display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 2fr;
+    padding: 8px 10px;
+    background: #1a1a1a; border-bottom: 1px solid #2a2a2a;
+    font-size: 10px; color: #666; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .s2-table-row {
+    display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 2fr;
+    padding: 10px 10px;
+    border-bottom: 1px solid rgba(42,42,42,0.6);
+    font-size: 12px; transition: background 0.15s;
+  }
+  .s2-table-row:hover { background: rgba(232,200,74,0.04); }
+  .s2-table-row.china { background: rgba(220,50,50,0.05); }
+  .s2-table-row.china:hover { background: rgba(220,50,50,0.09); }
+  .s2-name { color: #e8c84a; font-weight: 700; }
+  .s2-stage { color: #aaa; }
+  .s2-phase { color: #4ade80; font-weight: 700; }
+  .s2-capital { color: #60a5fa; }
+  .s2-status { color: #aaa; font-size: 11px; }
+  .s2-flag { color: #ef4444; font-size: 10px; background: rgba(239,68,68,0.1); padding: 1px 6px; border: 1px solid rgba(239,68,68,0.3); }
+  .s2-section-label { font-size: 10px; color: #e8c84a; letter-spacing: 0.15em; text-transform: uppercase; margin: 16px 0 8px; border-bottom: 1px solid #2a2a2a; padding-bottom: 6px; }
+
+  /* ============================================================
+     STYLE 3: GLASSMORPHISM / PREMIUM DARK
+  ============================================================ */
+  #style3 {
+    background: linear-gradient(135deg, #0d0d1a 0%, #0a0f1e 50%, #0d0d1a 100%);
+    position: relative; overflow: hidden;
+  }
+  #style3::before {
+    content: '';
+    position: fixed; top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #style3::after {
+    content: '';
+    position: fixed; bottom: -200px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(20,184,166,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .s3-header {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 18px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .s3-logo-row { display: flex; align-items: center; gap: 14px; }
+  .s3-logo {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #6c63ff, #14b8a6);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; color: white;
+    box-shadow: 0 0 20px rgba(108,99,255,0.4);
+  }
+  .s3-title h1 { font-size: 16px; font-weight: 700; color: white; }
+  .s3-title p { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .s3-live {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 6px 14px;
+    font-size: 12px; color: rgba(255,255,255,0.6);
+  }
+  .s3-dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 6px #4ade80; animation: pulse3 2s infinite; }
+  @keyframes pulse3 { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .s3-body { padding: 28px 36px; position: relative; z-index: 1; }
+
+  .s3-alert {
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-left: 3px solid #ef4444;
+    border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+    display: flex; gap: 12px;
+  }
+  .s3-alert h3 { font-size: 13px; font-weight: 700; color: #fca5a5; margin-bottom: 3px; }
+  .s3-alert p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  .s3-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 28px; }
+  .s3-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s;
+  }
+  .s3-stat:hover { background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+  .s3-stat-num { font-size: 30px; font-weight: 800; line-height: 1; background: linear-gradient(135deg, #a78bfa, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .s3-stat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+
+  .s3-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .s3-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 18px;
+    backdrop-filter: blur(10px);
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .s3-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(108,99,255,0.6), transparent);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .s3-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .s3-card:hover::before { opacity: 1; }
+  .s3-card.china { border-color: rgba(239,68,68,0.2); }
+  .s3-card.china::before { background: linear-gradient(90deg, transparent, rgba(239,68,68,0.6), transparent); }
+  .s3-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .s3-card-name { font-size: 14px; font-weight: 700; color: white; }
+  .s3-card-loc { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+  .s3-pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+  .s3-pill.ph1 { background: rgba(20,184,166,0.15); color: #2dd4bf; border: 1px solid rgba(20,184,166,0.25); }
+  .s3-pill.pre { background: rgba(108,99,255,0.15); color: #a78bfa; border: 1px solid rgba(108,99,255,0.25); }
+  .s3-pill.cn { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.25); }
+  .s3-card-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; margin-bottom: 12px; }
+  .s3-card-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+  .s3-funding { font-size: 13px; font-weight: 700; color: #fbbf24; }
+  .s3-funding-sub { font-size: 10px; color: rgba(255,255,255,0.3); margin-top: 2px; }
+  .s3-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .s3-tag { font-size: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 2px 7px; color: rgba(255,255,255,0.4); }
+
+  /* ============================================================
+     STYLE 4: POLISHED CURRENT (upgraded dark navy)
+  ============================================================ */
+  #style4 { background: #0d1117; }
+
+  .s4-header {
+    background: #0a1628;
+    border-bottom: 1px solid #21262d;
+    padding: 16px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .s4-logo-row { display: flex; align-items: center; gap: 12px; }
+  .s4-logo {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, #2d7dd2, #0e9aa7);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 14px; color: white;
+  }
+  .s4-title h1 { font-size: 15px; font-weight: 700; color: #e6edf3; }
+  .s4-title p { font-size: 11px; color: #8b949e; margin-top: 2px; }
+  .s4-badge {
+    background: rgba(45,125,210,0.12); border: 1px solid rgba(45,125,210,0.25);
+    border-radius: 20px; padding: 5px 12px;
+    font-size: 12px; color: #2d7dd2;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .s4-pulse { width: 6px; height: 6px; background: #2dc653; border-radius: 50%; animation: p4 2s infinite; }
+  @keyframes p4 { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .s4-body { padding: 24px 32px; }
+
+  .s4-alert {
+    background: rgba(30,10,10,0.8);
+    border: 1px solid rgba(192,57,43,0.3);
+    border-left: 3px solid #c0392b;
+    border-radius: 10px; padding: 14px 18px; margin-bottom: 22px;
+    display: flex; gap: 12px;
+  }
+  .s4-alert h3 { font-size: 13px; font-weight: 700; color: #e07070; margin-bottom: 3px; }
+  .s4-alert p { font-size: 12px; color: #8b949e; line-height: 1.5; }
+
+  .s4-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 22px; }
+  .s4-stat {
+    background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 18px;
+    text-align: center; transition: border-color 0.2s;
+  }
+  .s4-stat:hover { border-color: #30363d; }
+  .s4-stat-num { font-size: 26px; font-weight: 800; line-height: 1; }
+  .s4-stat-label { font-size: 11px; color: #8b949e; margin-top: 5px; }
+  .s4-stat-sub { font-size: 10px; margin-top: 5px; display: inline-block; padding: 2px 8px; border-radius: 8px; }
+
+  .s4-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  .s4-card {
+    background: #161b22; border: 1px solid #21262d;
+    border-radius: 10px; padding: 18px;
+    transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .s4-card:hover { border-color: #2d7dd2; }
+  .s4-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, #2d7dd2, #0e9aa7);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .s4-card:hover::after { opacity: 1; }
+  .s4-card.china { border-color: rgba(192,57,43,0.3); }
+  .s4-card.china:hover { border-color: #c0392b; }
+  .s4-card.china::after { background: linear-gradient(90deg, #c0392b, #e07070); }
+  .s4-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .s4-card-name { font-size: 14px; font-weight: 700; color: #e6edf3; }
+  .s4-card-loc { font-size: 11px; color: #8b949e; margin-top: 2px; }
+  .s4-pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 9px; }
+  .s4-pill.ph1 { background: rgba(14,154,167,0.12); color: #0e9aa7; }
+  .s4-pill.pre { background: rgba(45,125,210,0.12); color: #2d7dd2; }
+  .s4-pill.cn { background: rgba(192,57,43,0.15); color: #e07070; }
+  .s4-card-desc { font-size: 12px; color: #8b949e; line-height: 1.5; margin-bottom: 10px; }
+  .s4-card-approach {
+    font-size: 11px; background: rgba(45,125,210,0.06);
+    border: 1px solid rgba(45,125,210,0.12);
+    border-radius: 6px; padding: 8px 10px; color: #7a9cbf; margin-bottom: 10px; line-height: 1.5;
+  }
+  .s4-card-approach.china-a { background: rgba(192,57,43,0.06); border-color: rgba(192,57,43,0.12); color: #c08888; }
+  .s4-card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .s4-funding { font-size: 13px; font-weight: 700; color: #f4a261; }
+  .s4-funding-sub { font-size: 10px; color: #8b949e; }
+  .s4-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .s4-tag { font-size: 10px; background: rgba(255,255,255,0.04); border: 1px solid #21262d; border-radius: 6px; padding: 2px 7px; color: #8b949e; }
+
+  /* Bottom instruction bar */
+  .instruction-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(10,10,20,0.95);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 10px 24px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    z-index: 999;
+  }
+  .instruction-bar strong { color: rgba(255,255,255,0.8); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="style-nav">
+  <span class="nav-label">Pick a style →</span>
+  <button class="nav-btn active" onclick="showStyle(1, this)">① Clean & Light</button>
+  <button class="nav-btn" onclick="showStyle(2, this)">② Bloomberg Terminal</button>
+  <button class="nav-btn" onclick="showStyle(3, this)">③ Glassmorphism Dark</button>
+  <button class="nav-btn" onclick="showStyle(4, this)">④ Polished Navy (current+)</button>
+  <button class="choose-btn" onclick="showChoice()">✓ I like this one — tell Claude</button>
+</div>
+
+<!-- ============================================================
+     STYLE 1: CLEAN LIGHT
+============================================================ -->
+<div id="style1" class="style-panel active">
+  <div class="s1-header">
+    <div class="s1-logo-row">
+      <div class="s1-logo">AH</div>
+      <div class="s1-title">
+        <h1>Epigenetic Reprogramming Intelligence</h1>
+        <p>Apollo Health Ventures · For Nils · Updated March 2026</p>
+      </div>
+    </div>
+    <div class="s1-badge">● Live · Auto-refreshes weekly</div>
+  </div>
+  <div class="s1-body">
+    <div class="s1-alert">
+      <div class="s1-alert-icon">🇨🇳</div>
+      <div>
+        <h3>China In-Licensing Opportunity — For Nils</h3>
+        <p>Celljevity/Prometheus Cells (Shanghai) has early human data showing telomere elongation in immune cells. XPRIZE Healthspan semi-finalist. Led by Dr. Yi Eve Sun (UCLA/Tongji Hospital). Autologous approach. Recommend direct outreach.</p>
+      </div>
+    </div>
+    <div class="s1-stats">
+      <div class="s1-stat"><div class="s1-stat-num">14</div><div class="s1-stat-label">Companies Tracked</div><div class="s1-stat-tag">↑ 3 new in 2025</div></div>
+      <div class="s1-stat"><div class="s1-stat-num" style="color:#7c3aed">$6.8B+</div><div class="s1-stat-label">Capital Deployed</div><div class="s1-stat-tag">↑ $1.8B vs 2024</div></div>
+      <div class="s1-stat"><div class="s1-stat-num" style="color:#16a34a">1</div><div class="s1-stat-label">FDA-Cleared Trial</div><div class="s1-stat-tag">Life Bio ER-100</div></div>
+      <div class="s1-stat"><div class="s1-stat-num" style="color:#dc2626">4</div><div class="s1-stat-label">China Opportunities</div><div class="s1-stat-tag">🇨🇳 In-license watch</div></div>
+    </div>
+    <div class="s1-grid">
+      <div class="s1-card">
+        <div class="s1-card-top"><div><div class="s1-card-name">Life Biosciences</div><div class="s1-card-loc">🇺🇸 Boston, MA</div></div><span class="s1-pill ph1">Phase 1</span></div>
+        <div class="s1-card-desc">World's first FDA-cleared epigenetic reprogramming IND. ER-100 for optic neuropathies using OSK gene therapy. Phase 1 opened Jan 2026.</div>
+        <div class="s1-card-footer"><div><div class="s1-funding">Undisclosed</div><div class="s1-funding-sub">Sinclair-co-founded</div></div><div class="s1-tags"><span class="s1-tag">OSK</span><span class="s1-tag">Gene Therapy</span><span class="s1-tag">Eye</span></div></div>
+      </div>
+      <div class="s1-card">
+        <div class="s1-card-top"><div><div class="s1-card-name">Altos Labs</div><div class="s1-card-loc">🇺🇸 San Diego / Cambridge</div></div><span class="s1-pill pre">Preclinical</span></div>
+        <div class="s1-card-desc">Most funded biotech in history. OSKM reprogramming, fibrosis + neuro targets. CMO appointed Aug 2025. Early human safety testing begun.</div>
+        <div class="s1-card-footer"><div><div class="s1-funding">$5.56B</div><div class="s1-funding-sub">Bezos, Milner, ARCH</div></div><div class="s1-tags"><span class="s1-tag">OSKM</span><span class="s1-tag">Fibrosis</span></div></div>
+      </div>
+      <div class="s1-card china">
+        <div class="s1-card-top"><div><div class="s1-card-name">Celljevity / Prometheus</div><div class="s1-card-loc">🇨🇳 Shanghai · Tongji Hospital</div></div><span class="s1-pill china-p">⭐ In-License</span></div>
+        <div class="s1-card-desc">Autologous fibroblast reprogramming. Human data: longer telomeres in immune cells. Only Chinese XPRIZE Healthspan semi-finalist. Dr. Yi Eve Sun.</div>
+        <div class="s1-card-footer"><div><div class="s1-funding">Undisclosed</div><div class="s1-funding-sub">NMPA pathway active</div></div><div class="s1-tags"><span class="s1-tag">🇨🇳</span><span class="s1-tag">Autologous</span><span class="s1-tag">Immune</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STYLE 2: BLOOMBERG
+============================================================ -->
+<div id="style2" class="style-panel">
+  <div class="s2-header">
+    <div class="s2-header-left">
+      <div class="s2-title-main">APOLLO HEALTH VENTURES // EPIGENETIC REPROGRAMMING INTEL</div>
+      <div class="s2-title-sub">COMPETITIVE LANDSCAPE // FOR: NILS // LONGEVITY FOCUS</div>
+    </div>
+    <div class="s2-live"><div class="s2-live-dot"></div>LIVE DATA // 2026-03-16 // AUTO-REFRESH WEEKLY</div>
+  </div>
+  <div class="s2-body">
+    <div class="s2-alert">
+      <div class="s2-alert-title">🇨🇳 CHINA IN-LICENSING ALERT // PRIORITY FLAG FOR NILS</div>
+      <div class="s2-alert-text">CELLJEVITY/PROMETHEUS CELLS [SHANGHAI] — EARLY HUMAN DATA. TELOMERE ELONGATION CONFIRMED IN IMMUNE CELLS. XPRIZE SEMI-FINALIST [SOLE CHINA REP]. DR. YI EVE SUN [UCLA/TONGJI]. AUTOLOGOUS APPROACH. NMPA PATH ACTIVE. RECOMMEND: DIRECT OUTREACH Q1 2026.</div>
+    </div>
+    <div class="s2-stats">
+      <div class="s2-stat"><div class="s2-stat-num">14</div><div class="s2-stat-label">TRACKED</div><div class="s2-stat-delta">+3 YTD</div></div>
+      <div class="s2-stat"><div class="s2-stat-num" style="color:#60a5fa">$6.8B</div><div class="s2-stat-label">DEPLOYED</div><div class="s2-stat-delta">+$1.8B</div></div>
+      <div class="s2-stat"><div class="s2-stat-num" style="color:#4ade80">1</div><div class="s2-stat-label">FDA PH1</div><div class="s2-stat-delta">ER-100</div></div>
+      <div class="s2-stat"><div class="s2-stat-num" style="color:#ef4444">4</div><div class="s2-stat-label">CHINA</div><div class="s2-stat-delta">IN-LIC</div></div>
+      <div class="s2-stat"><div class="s2-stat-num" style="color:#a78bfa">3</div><div class="s2-stat-label">NEAR CLINIC</div><div class="s2-stat-delta">2026 IND</div></div>
+    </div>
+    <div class="s2-section-label">// COMPANY PIPELINE //</div>
+    <div class="s2-table-header">
+      <span>COMPANY</span><span>STAGE</span><span>CAPITAL</span><span>APPROACH</span><span>LATEST MILESTONE</span>
+    </div>
+    <div class="s2-table-row">
+      <span class="s2-name">LIFE BIOSCIENCES</span><span class="s2-phase">▶ PH 1</span><span class="s2-capital">UNDISCL.</span><span class="s2-stage">OSK GENE THERAPY</span><span class="s2-status">FDA IND CLEARED JAN 2026 [NCT07290244]</span>
+    </div>
+    <div class="s2-table-row">
+      <span class="s2-name">ALTOS LABS</span><span class="s2-stage">PRECLIN.</span><span class="s2-capital" style="color:#fbbf24">$5,560M</span><span class="s2-stage">OSKM</span><span class="s2-status">CMO HIRED AUG 2025. SAFETY TESTING BEGUN.</span>
+    </div>
+    <div class="s2-table-row">
+      <span class="s2-name">RETRO BIOSCIENCES</span><span class="s2-phase">▶ PH 1</span><span class="s2-capital">$180M+</span><span class="s2-stage">AUTOPHAGY/REPROG</span><span class="s2-status">RTR242 HUMAN DOSING. $1B RAISE. OPENAI PARTNER.</span>
+    </div>
+    <div class="s2-table-row">
+      <span class="s2-name">NEWLIMIT</span><span class="s2-stage">PRE-IND</span><span class="s2-capital">$175M</span><span class="s2-stage">EPI. REPROG.</span><span class="s2-status">LILLY $45M. VALUED $1.62B. LIVER LEAD.</span>
+    </div>
+    <div class="s2-table-row">
+      <span class="s2-name">YOUTHIBIO</span><span class="s2-stage">PRE-IND</span><span class="s2-capital">SEED</span><span class="s2-stage">OSK BRAIN</span><span class="s2-status">FDA INTERACT POSITIVE SEP 2025. IND 2026.</span>
+    </div>
+    <div class="s2-table-row china">
+      <span class="s2-name" style="color:#ef4444">🇨🇳 CELLJEVITY</span><span class="s2-phase" style="color:#ef4444">HUMAN DATA</span><span class="s2-capital">UNDISCL.</span><span class="s2-stage">AUTOLOGOUS</span><span class="s2-status"><span class="s2-flag">IN-LICENSE CANDIDATE</span> TELOMERE ELONGATION SHOWN.</span>
+    </div>
+    <div class="s2-table-row china">
+      <span class="s2-name" style="color:#ef4444">🇨🇳 LONVI BIOSCIENCES</span><span class="s2-stage">PRECLIN.</span><span class="s2-capital">UNDISCL.</span><span class="s2-stage">SENOLYTIC+EPI</span><span class="s2-status"><span class="s2-flag">BUCK INST PARTNER</span> NMPA PENDING.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STYLE 3: GLASSMORPHISM
+============================================================ -->
+<div id="style3" class="style-panel">
+  <div class="s3-header">
+    <div class="s3-logo-row">
+      <div class="s3-logo">AH</div>
+      <div class="s3-title">
+        <h1>Epigenetic Reprogramming Intelligence</h1>
+        <p>Apollo Health Ventures · Longevity Focus · For Nils</p>
+      </div>
+    </div>
+    <div class="s3-live"><span class="s3-dot"></span> Live · March 2026</div>
+  </div>
+  <div class="s3-body">
+    <div class="s3-alert">
+      <span style="font-size:20px">🇨🇳</span>
+      <div>
+        <h3>China In-Licensing Opportunity — For Nils</h3>
+        <p>Celljevity/Prometheus Cells has early human data (telomere elongation). Only Chinese XPRIZE Healthspan semi-finalist. Dr. Yi Eve Sun, UCLA/Tongji. Autologous. NMPA pathway active. Recommend Q1 2026 outreach.</p>
+      </div>
+    </div>
+    <div class="s3-stats">
+      <div class="s3-stat"><div class="s3-stat-num">14</div><div class="s3-stat-label">Companies Tracked</div></div>
+      <div class="s3-stat"><div class="s3-stat-num" style="background: linear-gradient(135deg,#fbbf24,#f97316); -webkit-background-clip:text; -webkit-text-fill-color:transparent">$6.8B+</div><div class="s3-stat-label">Capital Deployed</div></div>
+      <div class="s3-stat"><div class="s3-stat-num" style="background: linear-gradient(135deg,#34d399,#10b981); -webkit-background-clip:text; -webkit-text-fill-color:transparent">1</div><div class="s3-stat-label">FDA-Cleared Trial</div></div>
+      <div class="s3-stat"><div class="s3-stat-num" style="background: linear-gradient(135deg,#f87171,#ef4444); -webkit-background-clip:text; -webkit-text-fill-color:transparent">4</div><div class="s3-stat-label">China Opportunities</div></div>
+    </div>
+    <div class="s3-grid">
+      <div class="s3-card">
+        <div class="s3-card-top"><div><div class="s3-card-name">Life Biosciences</div><div class="s3-card-loc">🇺🇸 Boston, MA</div></div><span class="s3-pill ph1">Phase 1</span></div>
+        <div class="s3-card-desc">World's first FDA-cleared epigenetic reprogramming IND. ER-100 targeting optic neuropathies via OSK gene therapy. Phase 1 opened Jan 2026.</div>
+        <div class="s3-card-footer"><div><div class="s3-funding">Undisclosed</div><div class="s3-funding-sub">David Sinclair co-founder</div></div><div class="s3-tags"><span class="s3-tag">OSK</span><span class="s3-tag">Gene Therapy</span></div></div>
+      </div>
+      <div class="s3-card">
+        <div class="s3-card-top"><div><div class="s3-card-name">Altos Labs</div><div class="s3-card-loc">🇺🇸 San Diego / Cambridge</div></div><span class="s3-pill pre">Preclinical</span></div>
+        <div class="s3-card-desc">$5.56B raised — most funded biotech ever. OSKM. Joan Mannick appointed CMO Aug 2025. Early human safety testing begun. Fibrosis + neuro targets.</div>
+        <div class="s3-card-footer"><div><div class="s3-funding">$5.56B</div><div class="s3-funding-sub">Bezos · Milner · ARCH</div></div><div class="s3-tags"><span class="s3-tag">OSKM</span><span class="s3-tag">Fibrosis</span></div></div>
+      </div>
+      <div class="s3-card china">
+        <div class="s3-card-top"><div><div class="s3-card-name">Celljevity / Prometheus</div><div class="s3-card-loc">🇨🇳 Shanghai · Tongji Hospital</div></div><span class="s3-pill cn">⭐ In-License</span></div>
+        <div class="s3-card-desc">Human data: immune cell telomere elongation. XPRIZE semi-finalist. Autologous fibroblast reprogramming. Dr. Yi Eve Sun (UCLA/Tongji).</div>
+        <div class="s3-card-footer"><div><div class="s3-funding">Undisclosed</div><div class="s3-funding-sub">NMPA pathway</div></div><div class="s3-tags"><span class="s3-tag">Autologous</span><span class="s3-tag">Immune</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     STYLE 4: POLISHED NAVY
+============================================================ -->
+<div id="style4" class="style-panel">
+  <div class="s4-header">
+    <div class="s4-logo-row">
+      <div class="s4-logo">AH</div>
+      <div class="s4-title">
+        <h1>Epigenetic Reprogramming Intelligence</h1>
+        <p>Apollo Health Ventures · Longevity Focus · For Nils · March 2026</p>
+      </div>
+    </div>
+    <div class="s4-badge"><span class="s4-pulse"></span>Updated weekly · Auto-refresh on</div>
+  </div>
+  <div class="s4-body">
+    <div class="s4-alert">
+      <span style="font-size:20px">🇨🇳</span>
+      <div>
+        <h3>China In-Licensing Opportunity — For Nils</h3>
+        <p>Celljevity/Prometheus Cells (Shanghai) has early human data showing immune cell telomere elongation. Only Chinese XPRIZE Healthspan semi-finalist. Led by Dr. Yi Eve Sun (UCLA/Tongji). Autologous. NMPA pathway active. Recommend Q1 2026 outreach.</p>
+      </div>
+    </div>
+    <div class="s4-stats">
+      <div class="s4-stat"><div class="s4-stat-num" style="color:#2d7dd2">14</div><div class="s4-stat-label">Companies Tracked</div><div class="s4-stat-sub" style="background:rgba(45,125,210,0.1);color:#2d7dd2">↑ 3 new in 2025</div></div>
+      <div class="s4-stat"><div class="s4-stat-num" style="color:#f4a261">$6.8B+</div><div class="s4-stat-label">Capital Deployed</div><div class="s4-stat-sub" style="background:rgba(244,162,97,0.1);color:#f4a261">↑ $1.8B vs 2024</div></div>
+      <div class="s4-stat"><div class="s4-stat-num" style="color:#0e9aa7">1</div><div class="s4-stat-label">FDA-Cleared Trial</div><div class="s4-stat-sub" style="background:rgba(14,154,167,0.1);color:#0e9aa7">Life Bio ER-100</div></div>
+      <div class="s4-stat"><div class="s4-stat-num" style="color:#e07070">4</div><div class="s4-stat-label">China Opportunities</div><div class="s4-stat-sub" style="background:rgba(192,57,43,0.1);color:#e07070">🇨🇳 In-license watch</div></div>
+    </div>
+    <div class="s4-grid">
+      <div class="s4-card">
+        <div class="s4-card-top"><div><div class="s4-card-name">Life Biosciences</div><div class="s4-card-loc">🇺🇸 Boston, MA</div></div><span class="s4-pill ph1">Phase 1 Active</span></div>
+        <div class="s4-card-desc">World's first FDA-cleared epigenetic reprogramming IND. ER-100 for optic neuropathies. Phase 1 opened Jan 2026.</div>
+        <div class="s4-card-approach">▶ OSK gene therapy (AAV) to retinal ganglion cells. NCT07290244. Glaucoma + NAION. NHP data showed strong visual function restoration.</div>
+        <div class="s4-card-footer"><div><div class="s4-funding">Undisclosed</div><div class="s4-funding-sub">Sinclair co-founder</div></div><div class="s4-tags"><span class="s4-tag">OSK</span><span class="s4-tag">Gene Therapy</span><span class="s4-tag">Eye</span></div></div>
+      </div>
+      <div class="s4-card">
+        <div class="s4-card-top"><div><div class="s4-card-name">Altos Labs</div><div class="s4-card-loc">🇺🇸 San Diego / Cambridge</div></div><span class="s4-pill pre">Adv. Preclinical</span></div>
+        <div class="s4-card-desc">Most funded biotech in history. OSKM reprogramming. CMO Joan Mannick appointed Aug 2025. Early human safety testing begun.</div>
+        <div class="s4-card-approach">▶ Shinya Yamanaka as scientific advisor. Fibrosis + neurodegeneration targets. $5.56B raised. Bezos, Milner, ARCH.</div>
+        <div class="s4-card-footer"><div><div class="s4-funding">$5.56B</div><div class="s4-funding-sub">Bezos · Milner · ARCH</div></div><div class="s4-tags"><span class="s4-tag">OSKM</span><span class="s4-tag">Fibrosis</span><span class="s4-tag">Neuro</span></div></div>
+      </div>
+      <div class="s4-card china">
+        <div class="s4-card-top"><div><div class="s4-card-name">Celljevity / Prometheus</div><div class="s4-card-loc">🇨🇳 Shanghai · Tongji Hospital</div></div><span class="s4-pill cn">⭐ In-License Watch</span></div>
+        <div class="s4-card-desc">Autologous fibroblast reprogramming. Early human data: immune cell telomere elongation. XPRIZE semi-finalist. Dr. Yi Eve Sun.</div>
+        <div class="s4-card-approach china-a">🔑 Autologous approach reduces rejection risk. NMPA path in Shanghai Pudong FTZ. Recommend outreach to Dr. Yi Eve Sun at UCLA/Tongji.</div>
+        <div class="s4-card-footer"><div><div class="s4-funding">Undisclosed</div><div class="s4-funding-sub">NMPA pathway active</div></div><div class="s4-tags"><span class="s4-tag">🇨🇳</span><span class="s4-tag">Autologous</span><span class="s4-tag">Immune</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="instruction-bar" id="instruction-bar">
+  Use the <strong>tabs above</strong> to preview each style, then click <strong>"I like this one"</strong> and tell Claude which number you picked.
+</div>
+
+<script>
+  function showStyle(n, btn) {
+    document.querySelectorAll('.style-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('style' + n).classList.add('active');
+    btn.classList.add('active');
+  }
+  function showChoice() {
+    const active = document.querySelector('.nav-btn.active');
+    const name = active ? active.textContent.trim() : 'this style';
+    document.getElementById('instruction-bar').innerHTML =
+      '✓ You picked <strong>' + name + '</strong> — just go back to Claude and say <strong>"Use style ' + name.charAt(1) + '"</strong> and Claude will rebuild the full dashboard in that design!';
+    document.getElementById('instruction-bar').style.color = '#a78bfa';
+  }
+</script>
+</body>
+</html>
